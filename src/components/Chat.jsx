@@ -1,65 +1,17 @@
-import { Badge, Box, Container } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
-import { useAppContext } from "../context/appContext";
+import { Box, Container, Text } from "@chakra-ui/react";
+import { useParams } from "react-router-dom";
 import Messages from "./Messages";
-import { BsChevronDoubleDown } from "react-icons/bs";
 
 export default function Chat() {
-  const [height, setHeight] = useState(window.innerHeight - 205);
-  const {
-    scrollRef,
-    onScroll,
-    scrollToBottom,
-    isOnBottom,
-    unviewedMessageCount,
-  } = useAppContext();
-  useEffect(() => {
-    window.addEventListener("resize", () => {
-      setHeight(window.innerHeight - 205);
-    });
-  }, []);
+  const { chatId } = useParams();
 
   return (
-    <Container maxW="600px" pb="20px">
-      <Box
-        bg="white"
-        p="5"
-        overflow="auto"
-        borderRadius="10px"
-        height={height}
-        onScroll={onScroll}
-        ref={scrollRef}
-      >
+    <Container maxW="100%" h="100%" pb="20px">
+      <Box bg="white" h="100%" p="5" overflow="auto" borderRadius="10px">
+        <Text mb={4} fontSize="xl" fontWeight="bold">
+          Chat with User {chatId}
+        </Text>
         <Messages />
-        {!isOnBottom && (
-          <div
-            style={{
-              position: "sticky",
-              bottom: 8,
-              // right: 0,
-              float: "right",
-              cursor: "pointer",
-            }}
-            onClick={scrollToBottom}
-          >
-            {unviewedMessageCount > 0 ? (
-              <Badge
-                ml="1"
-                fontSize="0.8em"
-                colorScheme="green"
-                display="flex"
-                borderRadius="7px"
-                padding="3px 5px"
-                alignItems="center"
-              >
-                {unviewedMessageCount}
-                <BsChevronDoubleDown style={{ marginLeft: "3px" }} />
-              </Badge>
-            ) : (
-              <BsChevronDoubleDown style={{ marginLeft: "3px" }} />
-            )}
-          </div>
-        )}
       </Box>
     </Container>
   );
